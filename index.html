@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StyleSync outfit and accessory styling recommendations">
+  <title>StyleSync | Smart Outfit Styling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home"><span>Style</span>Sync</a>
+    <nav id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#finder">Style Finder</a>
+      <a href="#browse">Browse All</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+    <button id="menuBtn" class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">YOUR PERSONAL STYLE ASSISTANT</p>
+        <h1>Find Your Perfect <span>Style</span></h1>
+        <p>Discover outfits with matching shoes, handbags and jewellery. Explore the collection or create a coordinated look with StyleSync.</p>
+        <a href="#finder" class="primary-btn">Find My Style</a>
+        <a href="#browse" class="text-btn">Explore all items</a>
+      </div>
+    </section>
+
+    <section id="finder" class="section finder-section">
+      <div class="section-heading">
+        <p class="section-label">STYLE FINDER</p>
+        <h2>Create Your Perfect Look</h2>
+        <p>Select your preferences to get an outfit and matching accessories.</p>
+      </div>
+
+      <form id="styleForm" class="style-form">
+        <div class="form-group">
+          <label for="fashionType">Fashion Type</label>
+          <select id="fashionType" required>
+            <option value="">Select Fashion Type</option>
+            <option value="Pakistani">Pakistani</option>
+            <option value="Western">Western</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="outfitType">Outfit Type</label>
+          <select id="outfitType" required>
+            <option value="">First select fashion type</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="dressColor">Dress Color</label>
+          <select id="dressColor" required>
+            <option value="">Select Color</option>
+            <option>Black</option><option>White</option><option>Maroon</option>
+            <option>Green</option><option>Blue</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="occasion">Occasion</label>
+          <select id="occasion" required>
+            <option value="">Select Occasion</option>
+            <option>Casual</option><option>University</option><option>Office</option>
+            <option>Party</option><option>Wedding</option><option>Eid</option><option>Mehndi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget">Budget (PKR)</label>
+          <input type="number" id="budget" min="1000" step="500" placeholder="Example: 15000" required>
+        </div>
+        <div class="form-button">
+          <button type="submit" class="generate-btn">Generate My Look</button>
+        </div>
+      </form>
+      <p class="price-note">Prices shown are sample project estimates and can be edited in script.js.</p>
+    </section>
+
+    <section id="results-section" class="section results-section" aria-live="polite">
+      <div class="section-heading">
+        <p class="section-label">YOUR STYLE RESULT</p>
+        <h2>Your Complete Look</h2>
+        <p>Your selected outfit and matching accessories are shown below.</p>
+      </div>
+      <div class="score-box">
+        <div class="score-circle"><span id="styleScore">0</span><small>/100</small></div>
+        <div><h3>Style Score</h3><p id="scoreMessage">Generate a look to see your style score.</p></div>
+      </div>
+      <p id="loadingMessage" hidden>
+    Loading your recommendations...
+</p>
+      <div id="recommendationResults" class="recommendation-grid"></div>
+      <div class="budget-box">
+        <div><span>Estimated Cost</span><strong id="estimatedCost">PKR 0</strong></div>
+        <div><span>Your Budget</span><strong id="totalBudget">PKR 0</strong></div>
+        <div><span>Remaining</span><strong id="remainingBudget">PKR 0</strong></div>
+      </div>
+      <p id="budgetMessage" class="budget-message"></p>
+      <button id="tryAnotherBtn" class="secondary-btn" type="button">Try Another Look</button>
+    </section>
+
+    <section id="browse" class="section browse-section">
+      <div class="section-heading">
+        <p class="section-label">EXPLORE THE COLLECTION</p>
+        <h2>Browse All Styles & Accessories</h2>
+        <p>See every image currently available in your images folder.</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter collection">
+        <button class="filter-btn active" type="button" data-filter="All">All</button>
+        <button class="filter-btn" type="button" data-filter="Pakistani">Pakistani</button>
+        <button class="filter-btn" type="button" data-filter="Western">Western</button>
+        <button class="filter-btn" type="button" data-filter="Shoes">Shoes</button>
+        <button class="filter-btn" type="button" data-filter="Handbags">Handbags</button>
+        <button class="filter-btn" type="button" data-filter="Jewellery">Jewellery</button>
+        <button class="filter-btn" type="button" data-filter="Hijabs">Hijabs</button>
+      </div>
+      <p id="browseCount" class="browse-count"></p>
+      <div id="browseGrid" class="browse-grid"></div>
+    </section>
+
+    <section id="categories" class="section categories-section">
+      <div class="section-heading">
+        <p class="section-label">EXPLORE</p>
+        <h2>Fashion Categories</h2>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" type="button" data-fashion="Pakistani">
+          <img src="images/pakistani-fashion.jpg" alt="Pakistani fashion" loading="lazy">
+          <span class="category-content"><strong>Pakistani Fashion</strong><small>Traditional and elegant outfits</small></span>
+        </button>
+        <button class="category-card" type="button" data-fashion="Western">
+          <img src="images/western-fashion.jpg" alt="Western fashion" loading="lazy">
+          <span class="category-content"><strong>Western Fashion</strong><small>Modern and stylish outfits</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="wishlist" class="section wishlist-section">
+      <div class="section-heading">
+        <p class="section-label">YOUR SAVED ITEMS</p>
+        <h2>My Wishlist</h2>
+        <p>Items you save from the collection or your recommendations appear here.</p>
+      </div>
+      <p id="wishlistMessage"></p>
+      <div id="wishlistGrid" class="browse-grid"></div>
+      <p id="wishlistEmpty" class="empty-message">Your wishlist is empty.</p>
+    </section>
+    
+<section id="shopping-cart" class="section">
+
+  <div class="section-heading">
+    <p class="section-label">YOUR SHOPPING</p>
+    <h2>My Shopping Cart</h2>
+    <p>Review your selected products.</p>
+  </div>
+
+  <div id="cart-items">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <div class="cart-summary">
+
+    <h3>Order Summary</h3>
+
+    <p>
+      Subtotal: Rs.
+      <span id="cart-subtotal">0</span>
+    </p>
+
+    <p>
+      Delivery Charges: Rs.
+      <span id="delivery-fee">0</span>
+    </p>
+
+    <h3>
+      Total: Rs.
+      <span id="cart-total">0</span>
+    </h3>
+
+    <button id="checkout-btn" disabled>
+      Proceed to Checkout
+    </button>
+
+  </div>
+
+</section>
+
+<section id="checkout-section"
+         style="display:none;">
+
+  <div class="section-heading">
+    <p class="section-label">CHECKOUT</p>
+    <h2>Customer Information</h2>
+  </div>
+
+  <form id="checkout-form">
+
+    <label>Full Name</label>
+    <input type="text" id="customer-name" required>
+
+    <label>Phone Number</label>
+    <input type="tel" id="customer-phone" required>
+
+    <label>Email</label>
+    <input type="email" id="customer-email">
+
+    <label>City</label>
+    <input type="text" id="customer-city" required>
+
+    <label>Complete Address</label>
+    <textarea id="customer-address" required></textarea>
+
+    <h3>Payment Method</h3>
+
+    <label>
+      <input type="radio" name="payment"
+             value="COD" checked>
+      Cash on Delivery
+    </label>
+
+    <button type="submit">Place Order</button>
+
+  </form>
+
+</section>
+
+<section id="order-confirmation"
+         class="section" style="display:none;">
+
+  <h2>Order Placed Successfully!</h2>
+
+  <p>Your order has been received.</p>
+
+  <p>Order ID: <span id="order-id"></span></p>
+
+</section>
+
+    <section id="about" class="section about-section">
+      <div class="about-content">
+        <p class="section-label">ABOUT STYLESYNC</p>
+        <h2>Style Made Simple</h2>
+        <p>StyleSync helps users explore coordinated fashion looks by fashion type, outfit, color, occasion and budget.</p>
+        <p>The project currently includes the outfit and accessory images listed in the collection. Recommendations use simple JavaScript rules, not an AI model.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>© 2026 StyleSync. All Rights Reserved.</p></footer>
+  <script src="script.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>
